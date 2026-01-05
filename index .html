@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Empresa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;700&family=Montserrat:wght@400;700&family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+        .animate-wiggle { animation: wiggle 0.5s ease-in-out infinite; }
+        html { scroll-behavior: smooth; }
+        body { 
+          letter-spacing: 0px; 
+          background-color: #f3f4f6;
+          padding-left: 5%;
+          padding-right: 5%;
+        }
+        .header-sticky { position: sticky; top: 0; z-index: 50; transition: transform 0.3s; }
+        .header-hidden { transform: translateY(-100%); }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div id="header-container" class="header-sticky">
+        <header class="flex items-center p-4 bg-white/80 backdrop-blur shadow-sm" style="margin-bottom: 20px">
+            
+            <h1 style="font-size: 24px; font-family: 'Inter'; color: #1f2937;">Mi Empresa</h1>
+        </header>
+        <nav style="background-color: #ffffff; font-family: 'Inter'; font-size: 16px;" class="shadow-md">
+            <ul class="flex flex-wrap justify-center gap-6 p-4">
+                
+                    <li><a href="#sec-1" style="color: #333333;" class="hover:opacity-70 whitespace-nowrap">Sobre Nosotros</a></li>
+                
+            </ul>
+        </nav>
+    </div>
+
+    <main class="py-10">
+        
+            <section id="sec-1" style="margin-top: 0px; text-align: center;">
+                <h2 style="font-size: 32px; color: #000000; font-family: 'Inter'; margin-bottom: 1rem;">Sobre Nosotros</h2>
+                <div style="font-size: 18px; color: #374151; font-family: 'Inter';">
+                    <span class="block mb-2">Bienvenidos a nuestra página web personalizada.</span>
+                </div>
+                
+                <div class="mt-6 flex flex-wrap gap-4 justify-center">
+                   
+                </div>
+            </section>
+        
+    </main>
+
+    <footer class="py-10 text-center border-t border-gray-200/20">
+        <p style="color: #666666">© 2024 Mi Empresa. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const sectionsData = {"sec-1":{"images":[],"index":0}};
+
+        function nextImage(id) {
+            const data = sectionsData[id];
+            data.index = (data.index + 1) % data.images.length;
+            document.querySelector('#carousel-' + id + ' img').src = data.images[data.index];
+        }
+
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const current = window.scrollY;
+            const container = document.getElementById('header-container');
+            if (current > lastScroll && current > 100) container.classList.add('header-hidden');
+            else container.classList.remove('header-hidden');
+            lastScroll = current;
+        });
+    </script>
+</body>
+</html>
